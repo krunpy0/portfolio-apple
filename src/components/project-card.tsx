@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { assetPath } from "@/asset-path";
 import { ArrowUpRight, BatteryFull, ChevronRight, Signal, Wifi } from "lucide-react";
 import type { Project, Slide } from "@/projects";
 import { SocialIcon } from "./icons";
@@ -12,7 +13,7 @@ function Phone({ screen }: {screen: Slide}) {
           <span>9:41</span><i />
           <div><Signal fill="currentColor" /><Wifi /><BatteryFull /></div>
         </div>
-        <Image width={824} height={1830} src={screen.src} alt={screen.alt} />
+        <Image width={824} height={1830} src={assetPath(screen.src)} alt={screen.alt} />
       </div>
     </div>
   );
@@ -27,14 +28,14 @@ function Preview({ project }: {project: Project}) {
       return (
         <div className="browser-frame">
           <div className="browser-bar"><i /><i /><i /></div>
-          <Image src={first.src} width={1536} height={960} alt={first.alt} />
+          <Image src={assetPath(first.src)} width={1536} height={960} alt={first.alt} />
         </div>
       );
     default:
       return (
         <div className="message">
           <div className="chat-title"><SocialIcon name="telegram" size={24} /> F1 Notify Bot</div>
-          <Image src={first.src} width={441} height={568} alt={first.alt} />
+          <Image src={assetPath(first.src)} width={441} height={568} alt={first.alt} />
         </div>
       );
   }
@@ -56,7 +57,7 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="project-copy">
         <h3>
           <Link href={href} prefetch={false}>
-            {project.slug === "moodila" && <Image width={56} height={56} src="/images/moodila/icon.png" alt="" />}
+            {project.slug === "moodila" && <Image width={56} height={56} src={assetPath("/images/moodila/icon.png")} alt="" />}
             {project.name}
           </Link>
         </h3>

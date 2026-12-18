@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { assetPath } from "@/asset-path";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
 import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from "lucide-react";
 import type { Slide } from "@/projects";
@@ -76,7 +77,7 @@ export function Gallery({ slides, name }: { slides: Slide[]; name: string }) {
         <button className="current-slide" aria-label="Развернуть скриншот" type="button"
           onClick={() => lightbox.current?.showModal()} {...swipe}>
           <span className="slide-image" key={slide.src}>
-            <Image fill src={slide.src} alt={slide.alt} draggable={false} loading="eager" />
+            <Image fill src={assetPath(slide.src)} alt={slide.alt} draggable={false} loading="eager" />
           </span>
           <span className="expand"><Maximize2 size={17} /></span>
         </button>
@@ -93,7 +94,7 @@ export function Gallery({ slides, name }: { slides: Slide[]; name: string }) {
           </div>
           <div ref={viewport} key={slide.src} className={zoom ? "viewer-scroll zoom" : "viewer-scroll"} {...swipe}>
             <button className="viewer-image" type="button" onClick={() => setZoom(!zoom)} aria-label={zoom ? "По размеру экрана" : "Рассмотреть детали"}>
-              <Image fill src={slide.src} alt={slide.alt} draggable={false} />
+              <Image fill src={assetPath(slide.src)} alt={slide.alt} draggable={false} />
             </button>
           </div>
           {controls()}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { assetPath } from "@/asset-path";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { About } from "@/components/about";
 import { Work } from "@/components/work";
@@ -20,7 +21,7 @@ export default function Home() {
             </div>
           </div>
           <div className="hero__art">
-            <Image src="/images/krunpy.jpg" width={460} height={460} alt="Аватар krunpy на GitHub" preload draggable={false} />
+            <Image src={assetPath("/images/krunpy.jpg")} width={460} height={460} alt="Аватар krunpy на GitHub" preload draggable={false} />
           </div>
         </div>
       </section>
