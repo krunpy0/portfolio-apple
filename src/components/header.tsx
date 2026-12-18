@@ -31,7 +31,7 @@ export function Header() {
         }
       }}
     >
-      <div className="wrap nav-inner">
+      <div className="nav-inner">
         <a href="#top" className="skip-link" onClick={close}>К содержимому</a>
         <Link className="brand" href={home ? "#top" : "/"} aria-label="krunpy, на главную" onClick={close}>
           <Mark />
@@ -41,7 +41,7 @@ export function Header() {
             <SocialIcon name="github" size={19} /> GitHub <ArrowUpRight size={16} />
           </a>
           <button className="nav-toggle circle" ref={toggle} type="button" aria-controls="main-nav"
-            aria-expanded={open} aria-label={open ? "Закрыть меню" : "Открыть меню"} onClick={() => setOpen(!open)}>
+            aria-expanded={open} aria-label={open ? "Закрыть меню" : "Открыть меню"} onClick={() => setOpen((wasOpen) => !wasOpen)}>
             {open ? <X /> : <Menu />}
           </button>
         </div>
