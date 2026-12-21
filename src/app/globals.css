@@ -117,6 +117,15 @@ h2 { font-size: clamp(36px, 3.5vw, 54px); }
   transition: background .2s, border-color .2s;
 }
 .github-link svg:last-child { color: #bdbdc5; }
+.language-switch {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #dedee3;
+  font-size: 14px;
+  font-weight: 600;
+}
+.language-switch:hover { background: #ffffff16; color: white; }
 .nav-toggle { display: none; }
 
 .hero:has(.intro) { overflow: clip; }
@@ -285,7 +294,7 @@ h2 { font-size: clamp(36px, 3.5vw, 54px); }
 @media (max-width: 720px) {
   :root { --nav: 76px; --gut: clamp(16px, 5.35vw, 32px); }
   .nav-inner {
-    width: min(248px, 100%);
+    width: min(296px, 100%);
     grid-template-columns: 1fr auto;
     grid-template-rows: 44px 0fr;
     gap: 0;

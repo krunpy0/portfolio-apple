@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/components/language";
 import Link from "next/link";
 import Image from "next/image";
 import { assetPath } from "@/asset-path";
@@ -42,15 +45,17 @@ function Preview({ project }: {project: Project}) {
 }
 
 export function ProductLink({ project, primary = false }: {project: Project; primary?: boolean}) {
+  const { t } = useLanguage();
   return (
     <a className={primary ? "btn btn--primary" : "text-link"} href={project.product?.url ?? project.repo}
       target="_blank" rel="noopener noreferrer">
-      {project.product?.label ?? "Открыть GitHub"} <ArrowUpRight size={18} />
+      {project.product?.label ?? t("Открыть GitHub", "View on GitHub")} <ArrowUpRight size={18} />
     </a>
   );
 }
 
 export function ProjectCard({ project }: { project: Project }) {
+  const { t } = useLanguage();
   const href = "/projects/" + project.slug + "/";
   return (
     <article className={"project " + project.slug}>
@@ -64,13 +69,13 @@ export function ProjectCard({ project }: { project: Project }) {
         <p>{project.tagline}</p>
         {project.slug === "f1-notify-bot" && <span className="role">{project.role}</span>}
         <div className="actions">
-          <Link href={href} prefetch={false} className="btn btn--primary" aria-label={"О проекте " + project.name}>
-            О проекте <ChevronRight size={18} />
+          <Link href={href} prefetch={false} className="btn btn--primary" aria-label={t("О проекте ", "About ") + project.name}>
+            {t("О проекте", "About project")} <ChevronRight size={18} />
           </Link>
           <ProductLink project={project} />
         </div>
       </div>
-      <Link className="product-preview" href={href} prefetch={false} tabIndex={-1} aria-label={"Посмотреть " + project.name}>
+      <Link className="product-preview" href={href} prefetch={false} tabIndex={-1} aria-label={t("Посмотреть ", "Preview ") + project.name}>
         <Preview project={project} />
       </Link>
     </article>

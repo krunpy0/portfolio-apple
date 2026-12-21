@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "@/components/language";
 import Image from "next/image";
 import { assetPath } from "@/asset-path";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type TouchEvent } from "react";
@@ -7,6 +8,7 @@ import { ChevronLeft, ChevronRight, Maximize2, X, ZoomIn, ZoomOut } from "lucide
 import type { Slide } from "@/projects";
 
 export function Gallery({ slides, name }: { slides: Slide[]; name: string }) {
+  const { t } = useLanguage();
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(false);
   const lightbox = useRef<HTMLDialogElement>(null);
@@ -58,23 +60,23 @@ export function Gallery({ slides, name }: { slides: Slide[]; name: string }) {
   function controls() {
     return (
       <div className="gallery-controls">
-        <button type="button" className="circle" aria-label="Предыдущий скриншот" onClick={() => move(-1)}><ChevronLeft /></button>
+        <button type="button" className="circle" aria-label={t("Предыдущий скриншот", "Previous screenshot")} onClick={() => move(-1)}><ChevronLeft /></button>
         <div className="gallery-dots">
           {slides.map((item, i) => (
-            <button type="button" key={item.src} aria-label={"Скриншот " + (i + 1)}
+            <button type="button" key={item.src} aria-label={t("Скриншот ", "Screenshot ") + (i + 1)}
               aria-pressed={index === i} onClick={() => { setZoom(false); setIndex(i); }} />
           ))}
         </div>
-        <span className="sr-only" aria-live="polite" aria-atomic="true">{index + 1} из {count}. {slide.alt}</span>
-        <button type="button" className="circle" aria-label="Следующий скриншот" onClick={() => move(1)}><ChevronRight /></button>
+        <span className="sr-only" aria-live="polite" aria-atomic="true">{index + 1} {t("из", "of")} {count}. {slide.alt}</span>
+        <button type="button" className="circle" aria-label={t("Следующий скриншот", "Next screenshot")} onClick={() => move(1)}><ChevronRight /></button>
       </div>
     );
   }
 
   return (
-    <div className="gallery" role="region" aria-roledescription="карусель" aria-label={"Скриншоты " + name}>
+    <div className="gallery" role="region" aria-roledescription={t("карусель", "carousel")} aria-label={t("Скриншоты ", "Screenshots of ") + name}>
       <div className="gallery-surface">
-        <button className="current-slide" aria-label="Развернуть скриншот" type="button"
+        <button className="current-slide" aria-label={t("Развернуть скриншот", "Expand screenshot")} type="button"
           onClick={() => lightbox.current?.showModal()} {...swipe}>
           <span className="slide-image" key={slide.src}>
             <Image fill src={assetPath(slide.src)} alt={slide.alt} draggable={false} loading="eager" />
@@ -83,17 +85,17 @@ export function Gallery({ slides, name }: { slides: Slide[]; name: string }) {
         </button>
         {controls()}
       </div>
-      <dialog ref={lightbox} aria-label={"Просмотр скриншотов " + name} onClose={() => setZoom(false)}>
+      <dialog ref={lightbox} aria-label={t("Просмотр скриншотов ", "Screenshot viewer for ") + name} onClose={() => setZoom(false)}>
         <div className="viewer">
           <div className="viewer-top">
             <span>{index + 1} / {count}</span>
-            <button className="circle" type="button" onClick={() => setZoom(!zoom)} aria-label={zoom ? "Уменьшить" : "Увеличить"}>
+            <button className="circle" type="button" onClick={() => setZoom(!zoom)} aria-label={zoom ? t("Уменьшить", "Zoom out") : t("Увеличить", "Zoom in")}>
               {zoom ? <ZoomOut /> : <ZoomIn />}
             </button>
-            <button className="circle" type="button" aria-label="Закрыть просмотр" onClick={() => lightbox.current?.close()}><X /></button>
+            <button className="circle" type="button" aria-label={t("Закрыть просмотр", "Close viewer")} onClick={() => lightbox.current?.close()}><X /></button>
           </div>
           <div ref={viewport} key={slide.src} className={zoom ? "viewer-scroll zoom" : "viewer-scroll"} {...swipe}>
-            <button className="viewer-image" type="button" onClick={() => setZoom(!zoom)} aria-label={zoom ? "По размеру экрана" : "Рассмотреть детали"}>
+            <button className="viewer-image" type="button" onClick={() => setZoom(!zoom)} aria-label={zoom ? t("По размеру экрана", "Fit to screen") : t("Рассмотреть детали", "View details")}>
               <Image fill src={assetPath(slide.src)} alt={slide.alt} draggable={false} />
             </button>
           </div>

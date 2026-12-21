@@ -1,3 +1,4 @@
+import { LanguageProvider } from "@/components/language";
 import type { Metadata, Viewport } from "next";
 import { Header } from "@/components/header";
 import { Contacts } from "@/components/contacts";
@@ -25,9 +26,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="ru" data-type="software" data-motion="on" data-radius="soft" data-buttons="tonal" data-scroll-behavior="smooth">
       <body>
-        <Header />
-        <main id="top">{children}</main>
-        <Contacts />
+        <LanguageProvider>
+          <Header />
+          <main id="top">{children}</main>
+          <Contacts />
+        </LanguageProvider>
       </body>
     </html>
   );

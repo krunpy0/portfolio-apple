@@ -161,3 +161,21 @@ test("Адаптивность страниц на ширинах от 320 до 
     }
   }
 });
+
+test("Language persists across pages and reloads", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 780 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  const toggle = page.locator(".language-switch");
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator("#about strong").first()).toContainText("Go");
+  await expect(page.locator("main")).not.toContainText(/[а-яё]/i);
+  await page.getByLabel("About Moodila").click();
+  await expect(page).toHaveURL(/projects\/moodila\/$/);
+  await page.reload();
+  await expect(page.getByText("My role")).toBeVisible();
+  await toggle.click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "ru");
+  await expect(page.locator(".tagline")).toHaveText(projects[0].tagline);
+});
