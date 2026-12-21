@@ -6,13 +6,13 @@ import "@/motion/motion.css";
 import "@/motion/moment.css";
 import "./globals.css";
 
-const title = "krunpy — Fullstack-разработчик";
+const title = "krunpy | Fullstack-разработчик";
 const description = "Портфолио krunpy. Дневник настроения Moodila, поиск компаний ScanINN и Telegram-бот F1 Notify Bot.";
 const share = { title, description, images: process.env.SITE_URL ? ["/images/krunpy.jpg"] : undefined };
 
 export const metadata: Metadata = {
   metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
-  title: { default: title, template: "%s — krunpy" },
+  title: { default: title, template: "%s | krunpy" },
   description,
   other: { "page-type": "software", "site-kind": "software" },
   openGraph: { ...share, type: "website", locale: "ru_RU" },

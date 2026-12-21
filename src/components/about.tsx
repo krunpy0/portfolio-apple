@@ -22,7 +22,7 @@ export function About() {
       <div className="wrap">
         <h2>Обо мне</h2>
         <p ref={statement} className="mo-wh__text">
-          Я krunpy. Делаю веб-приложения и Telegram-ботов. Пишу бэкенд на <strong>Go</strong> и <strong>Python</strong>, работаю с <strong>PostgreSQL</strong>. Для интерфейсов использую <strong>React</strong> и <strong>Next.js</strong>.
+          Разрабатываю веб-приложения и Telegram-ботов. Пишу бэкенд на Go и Python. Данные храню в PostgreSQL. Интерфейсы делаю на React и Next.js.
         </p>
       </div>
     </section>

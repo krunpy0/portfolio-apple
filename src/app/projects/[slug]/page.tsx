@@ -23,7 +23,7 @@ async function getProject({ params }: Props) {
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { name, tagline, slides } = await getProject(props);
-  const info = { title: name + " — krunpy", description: tagline, images: process.env.SITE_URL ? [slides[0].src] : undefined };
+  const info = { title: name + " | krunpy", description: tagline, images: process.env.SITE_URL ? [slides[0].src] : undefined };
   return {
     title: name,
     description: tagline,
