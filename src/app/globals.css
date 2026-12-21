@@ -92,7 +92,7 @@ h2 { font-size: clamp(36px, 3.5vw, 54px); }
   pointer-events: auto;
 }
 .brand { display: grid; place-items: center; width: 44px; height: 44px; color: white; border-radius: 50%; }
-.brand svg { width: 25px; }
+.brand svg { width: 32px; }
 .nav__links { display: flex; align-items: center; gap: 2px; grid-area: 1/2; }
 .nav__links a {
   color: #c2c2c8;

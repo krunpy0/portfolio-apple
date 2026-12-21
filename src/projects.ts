@@ -14,6 +14,8 @@ export type Project = {
   name: string;
   tagline: string;
   description: string;
+  story: string;
+  technical: string;
   role: string;
   stack: string[];
   repo: string;
@@ -31,6 +33,12 @@ export function getProjects(english = false): Project[] {
         english ? "Log your mood with a tap. Add text, a photo or a voice note, then choose which friends can see your entry, react or comment. The calendar shows how your mood changed over the month." : "Отметьте настроение одним касанием. К записи можно добавить текст, фото или голосовую заметку. Вы сами выбираете, кто из друзей увидит запись и сможет оставить реакцию или комментарий. В календаре видно, как менялось настроение за месяц.",
       role: english ? "Creator and developer" : "Автор и разработчик",
       stack: ["Go", "React", "Vite", "PostgreSQL"],
+      story: english
+        ? "A friend pointed out that on a rough day, tapping an emotion can feel easier than writing a message. That’s where Moodila started."
+        : "Однажды друг заметил, что в тяжёлый день проще нажать на эмоцию, чем написать кому-то сообщение. С этого и началась Moodila.",
+      technical: english
+        ? "The Go API checks in PostgreSQL whether the friendship is confirmed and whether the author shared the entry with the reader. It paginates the feed after applying both checks."
+        : "Когда API на Go запрашивает ленту в PostgreSQL, он проверяет, подтверждена ли дружба и открыл ли автор запись этому человеку. Лента разбивается на страницы после этих проверок.",
       repo: "https://github.com/krunpy0/moodila",
       product: { url: "https://moodila.krunpy.ru", label: english ? "Visit website" : "Открыть сайт" },
       slides: [
@@ -50,6 +58,12 @@ export function getProjects(english = false): Project[] {
         english ? "Search by tax ID or company name. ScanINN shows registration details, revenue and taxes paid using data from the Russian Federal Tax Service and DaData. Each profile lists sources and update dates. Ask the AI assistant about a company and save its answers." : "Введите ИНН или название компании. ScanINN покажет реквизиты, доходы и сумму налогов по данным ФНС и DaData. В карточке указаны источники и даты обновления. В чате можно задать ИИ вопрос о компании и сохранить ответ.",
       role: english ? "Creator and developer" : "Автор и разработчик",
       stack: ["Go", "Next.js", "TypeScript", "PostgreSQL"],
+      story: english
+        ? "I wanted to make it easier to tell companies with similar names apart and check where the numbers came from."
+        : "Мне хотелось быстрее различать компании с похожими названиями и сразу видеть, откуда взялись цифры в карточке.",
+      technical: english
+        ? "The Go backend gathers data from DaData and public registries. The Next.js interface shows sources and update dates alongside the company details so you can check the records behind an answer."
+        : "Бэкенд на Go собирает сведения из DaData и открытых реестров. В интерфейсе на Next.js рядом с данными компании видны источники и даты обновления, поэтому ответ ассистента можно сверить с исходными записями.",
       repo: "https://github.com/krunpy0/company-search",
       slides: [
         { src: "/images/scaninn/landing.webp", alt: english ? "ScanINN search page" : "Стартовая страница ScanINN с полем для запроса" },
@@ -63,9 +77,15 @@ export function getProjects(english = false): Project[] {
       name: "F1 Notify Bot",
       tagline: english ? "Formula 1 session reminders on Telegram." : "Telegram-бот с напоминаниями о заездах Формулы-1.",
       description:
-        english ? "The bot sends you the Grand Prix schedule. Choose which practice sessions, qualifiers and races to follow and how early to get a reminder. I added cards with track maps and session results, and set up caching for completed races." : "Бот присылает расписание Гран-при. Вы выбираете, о каких тренировках, квалификациях и гонках напомнить и за сколько времени до старта. Я добавил карточки со схемами трасс и результатами заездов. Ещё я настроил кеширование результатов завершённых гонок.",
+        english ? "The bot sends you the Grand Prix schedule. Choose which practice sessions, qualifying sessions and races to follow, and how early to get a reminder." : "Бот присылает расписание Гран-при. Ты выбираешь, о каких тренировках, квалификациях и гонках напомнить и за сколько времени до старта.",
       role: english ? "Contributor" : "Контрибьютор",
       stack: ["Python", "aiogram", "Pillow", "PostgreSQL"],
+      story: english
+        ? "I worked on the parts fans see in the chat, from circuit maps and race covers to result cards. I also worked on making reminders more reliable."
+        : "Я делал то, что болельщики видят прямо в чате: схемы трасс, обложки гонок и карточки результатов. Ещё я занимался надёжностью напоминаний.",
+      technical: english
+        ? "I rendered race cards with Pillow and cached results from completed races. I also worked on the delivery queue and fixed duplicate reminders caused by workers running concurrently."
+        : "Я генерировал карточки гонок через Pillow и добавил кэш результатов прошедших гонок. В очереди отправки исправил ошибку, из-за которой несколько воркеров могли отправить одно напоминание дважды.",
       repo: "https://github.com/il1mated/f1-notify-bot",
       product: { url: "https://t.me/notifyf1_bot", label: english ? "Open bot" : "Открыть бота" },
       slides: [

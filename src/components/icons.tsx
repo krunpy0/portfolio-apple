@@ -2,8 +2,10 @@ import { siGithub, siTelegram } from "simple-icons";
 
 export function Mark() {
   return (
-    <svg width="36" height="32" viewBox="0 0 27 24" aria-hidden="true" fill="currentColor">
-      <path d="M3 0h6.8l-3 24H0zm15.6 0H27L15 12l9.5 12h-8.2L7.8 12.2z" />
+    <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true" fill="currentColor">
+      <path d="M3 19Q2 12 4 4Q5 2 7 3L15 9Q20 8 25 9L33 3Q35 2 36 4Q38 12 37 19C42 32 31 37 20 37S-2 32 3 19Z" fill="#080808" stroke="currentColor" strokeWidth="2.5" />
+      <ellipse cx="13" cy="22" rx="3" ry="5" />
+      <ellipse cx="27" cy="22" rx="3" ry="5" />
     </svg>
   );
 }

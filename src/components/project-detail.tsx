@@ -40,6 +40,16 @@ export function ProjectDetail({ slug }: { slug: string }) {
           </div>
           <Gallery slides={project.slides} name={project.name} />
         </div>
+        <div className="project-notes">
+          <section>
+            <h2>{project.slug === "f1-notify-bot" ? t("Мой вклад", "My contribution") : t("Как появился проект", "How it started")}</h2>
+            <p>{project.story}</p>
+          </section>
+          <section>
+            <h2>{t("Как это устроено", "Under the hood")}</h2>
+            <p>{project.technical}</p>
+          </section>
+        </div>
         <Link className="next-project" prefetch={false} href={"/projects/" + next.slug + "/"}>
           <span>{t("Следующий проект", "Next project")}</span>
           <strong>{next.name} <ArrowRight /></strong>
