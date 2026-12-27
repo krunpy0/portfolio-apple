@@ -45,7 +45,9 @@ test("Проекты, переключатель вида и контакты", 
   await page.getByRole("link", { name: "Смотреть проекты" }).click();
   await expect(page.locator("#projects h2")).toBeInViewport();
   await page.getByRole("button", { name: "Список" }).click();
-  await expect(page.locator(".compact article")).toHaveCount(3);
+  await expect(page.locator(".compact article h3")).toHaveText([
+    "Moodila", "Дети Апофеоза", "ScanINN", "F1 Notify Bot",
+  ]);
   for (const project of projects) {
     const card = page.locator("article." + project.slug);
     await expect(card.getByRole("link", {name: "О проекте " + project.name})).toHaveAttribute("href", "/projects/" + project.slug + "/");
@@ -93,21 +95,34 @@ for (const project of projects) {
     await expect(page.locator(".summary a[href='" + project.repo + "']")).toBeVisible();
     if (project.product) await expect(page.locator(".summary .btn--primary")).toHaveAttribute("href", project.product.url);
     const image = page.locator(".current-slide img");
+    const videoSlide = project.slides[0].video;
+    const viewer = page.getByRole("dialog");
+    if (videoSlide) {
+      await page.getByRole("button", {name: "Воспроизвести видео"}).click();
+      const video = viewer.locator("video");
+      await expect(video).toHaveAttribute("src", videoSlide);
+      await expect.poll(() => video.evaluate(el => (el as HTMLVideoElement).currentTime)).toBeGreaterThan(0);
+      await page.keyboard.press("Escape");
+      await expect(page.locator("video")).toHaveCount(0);
+    }
     for (const slide of project.slides) {
       await expect(image).toHaveAttribute("src", slide.src);
       await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-      await page.getByRole("button", {name: "Следующий скриншот"}).click();
+      await page.getByRole("button", {name: videoSlide ? "Следующий слайд" : "Следующий скриншот"}).click();
     }
     await expect(image).toHaveAttribute("src", project.slides[0].src);
     await page.keyboard.press("ArrowLeft");
     await expect(image).toHaveAttribute("src", project.slides.at(-1)!.src);
     await page.getByRole("button", {name: "Развернуть скриншот"}).click();
-    const viewer = page.getByRole("dialog");
     await expect(viewer).toBeVisible();
     await viewer.getByRole("button", {name: "Увеличить"}).click();
     await expect(viewer.locator(".zoom")).toHaveCount(1);
     await page.keyboard.press("ArrowRight");
-    await expect(viewer.locator("img")).toHaveAttribute("src", project.slides[0].src);
+    if (videoSlide) {
+      await expect(viewer.locator("video")).toHaveAttribute("src", videoSlide);
+    } else {
+      await expect(viewer.locator("img")).toHaveAttribute("src", project.slides[0].src);
+    }
     await page.keyboard.press("Escape");
     await expect(viewer).not.toBeVisible();
     await page.locator(".next-project").click();

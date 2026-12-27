@@ -28,10 +28,13 @@ function Preview({ project }: {project: Project}) {
     case "moodila":
       return <div className="phones"><Phone screen={first} /><Phone screen={second} /></div>;
     case "scaninn":
+    case "deti-apofeoza":
       return (
         <div className="browser-frame">
           <div className="browser-bar"><i /><i /><i /></div>
-          <Image src={assetPath(first.src)} width={1536} height={960} alt={first.alt} />
+          {project.slug === "deti-apofeoza"
+            ? <Image src={assetPath(second.src)} width={1920} height={1080} alt={second.alt} />
+            : <Image src={assetPath(first.src)} width={1536} height={960} alt={first.alt} />}
         </div>
       );
     default:

@@ -2,6 +2,9 @@
   --art: radial-gradient(ellipse 60% 115% at 87% 88%, #fbbdb7 0%, #c78993 34%, #78485d 61%, transparent 100%),
     radial-gradient(ellipse 65% 160% at 65% 0, #8e5767 0%, #422732 53%, transparent 100%), #21161c;
 }
+.deti-apofeoza {
+  --art: radial-gradient(ellipse at 84% 45%, #561814, transparent 75%), #1a0a09;
+}
 .scaninn {
   --art: radial-gradient(ellipse 78% 130% at 91% 24%, #b5292d, #641a22 49%, transparent 96%), #1b0d10;
 }

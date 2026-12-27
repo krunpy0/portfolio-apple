@@ -7,6 +7,7 @@ export const contacts = {
 export type Slide = {
   src: string;
   alt: string;
+  video?: string;
 };
 
 export type Project = {
@@ -48,6 +49,36 @@ export function getProjects(english = false): Project[] {
         { src: "/images/moodila/analytics-insights.webp", alt: english ? "Monthly mood chart and statistics" : "График настроения и статистика за месяц" },
         { src: "/images/moodila/friends-feed.webp", alt: english ? "Friends’ posts with reactions and comments" : "Лента записей друзей с реакциями и комментариями" },
         { src: "/images/moodila/desktop-home.webp", alt: english ? "Moodila journal on desktop" : "Дневник Moodila на компьютере" },
+      ],
+    },
+    {
+      slug: "deti-apofeoza",
+      name: english ? "Deti Apofeoza" : "Дети Апофеоза",
+      tagline: english ? "Website for a pop-rock band from Miass." : "Сайт поп-рок-группы из Миасса.",
+      description: english
+        ? "The band’s website brings together upcoming shows, a concert archive, live videos, member portraits and booking contacts."
+        : "На сайте группы собраны афиша, архив концертов, записи выступлений, портреты участников и контакты для организаторов.",
+      role: english ? "Designer and developer" : "Дизайнер и разработчик",
+      stack: ["Next.js", "React", "TypeScript"],
+      story: english
+        ? "I built the band’s website from start to launch, including design, development, content setup and publishing."
+        : "Сделал сайт для группы под ключ: разработал дизайн, собрал сайт, настроил наполнение и публикацию.",
+      technical: english
+        ? "Next.js builds the static site. The band can edit concert listings, photos and text in a Git-based CMS, preview changes and publish them to the GitHub repository. The site runs on GitHub Pages, so the client has no hosting fees."
+        : "Next.js собирает статический сайт. В админке на базе Git (Git-based CMS) группа может редактировать афишу, фотографии и тексты, смотреть изменения перед публикацией и сохранять их в репозиторий GitHub. Сайт размещён на GitHub Pages, поэтому заказчик не платит за хостинг.",
+      repo: "https://github.com/krunpy0/deti-apofeoza",
+      product: { url: "https://detiapofeoza.ru", label: english ? "Visit website" : "Открыть сайт" },
+      slides: [
+        { src: "/images/deti-apofeoza/home.webp", video: "/images/deti-apofeoza/site-demo.mp4", alt: english ? "Website walkthrough" : "Видеообзор сайта" },
+        { src: "/images/deti-apofeoza/home.webp", alt: english ? "Band emblem on the homepage" : "Эмблема группы на главной странице" },
+        { src: "/images/deti-apofeoza/hero-scroll.webp", alt: english ? "Homepage artwork during scrolling" : "Обложка главной страницы при прокрутке" },
+        { src: "/images/deti-apofeoza/featured-video.webp", alt: english ? "Featured live performance on the homepage" : "Запись выступления на главной странице" },
+        { src: "/images/deti-apofeoza/home-sections.webp", alt: english ? "Concerts and band information on the homepage" : "Концерты и информация о группе на главной странице" },
+        { src: "/images/deti-apofeoza/concerts.webp", alt: english ? "Concert archive with posters" : "Архив концертов с афишами" },
+        { src: "/images/deti-apofeoza/media.webp", alt: english ? "Live videos on the media page" : "Записи выступлений на странице медиа" },
+        { src: "/images/deti-apofeoza/portraits.webp", alt: english ? "Band member portrait gallery" : "Галерея портретов участников" },
+        { src: "/images/deti-apofeoza/portrait-viewer.webp", alt: english ? "Band member portrait in the full-screen viewer" : "Портрет участника в полноэкранном просмотре" },
+        { src: "/images/deti-apofeoza/contacts.webp", alt: english ? "Booking contacts and band information" : "Контакты для организаторов и информация о группе" },
       ],
     },
     {

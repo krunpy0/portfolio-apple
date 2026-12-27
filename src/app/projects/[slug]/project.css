@@ -55,6 +55,21 @@
   margin: auto;
 }
 .slide-image img { border-radius: 14px; box-shadow: 0 8px 38px #0003; }
+.video-preview { cursor: pointer; }
+.video-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: #000b;
+  border: 1px solid #ffffff80;
+  color: white;
+}
+.viewer-video { display: block; width: 100%; height: 100%; object-fit: contain; }
 .expand {
   position: absolute;
   top: -8px;
@@ -76,7 +91,7 @@
   margin: 16px auto 0;
 }
 .gallery-controls .circle { background: #08080b70; }
-.gallery-dots { display: flex; align-items: center; }
+.gallery-dots { display: flex; align-items: center; min-width: 0; }
 .gallery-dots button { width: 25px; height: 44px; display: grid; place-content: center; border-radius: 20px; }
 .gallery-dots button::after { content: ""; border-radius: 10px; width: 7px; height: 7px; background: #ffffff70; transition: width .24s, background .24s; }
 .gallery-dots button[aria-pressed=true]::after { width: 18px; background: white; }
@@ -133,7 +148,7 @@ body:has(.gallery dialog[open]) { overflow: hidden; }
   .description { order: 2; margin: 0; }
   .detail { padding-top: 14px; }
   .gallery-surface { height: clamp(450px, 112vw, 650px); border-radius: 22px; }
-  .scaninn .gallery-surface { height: clamp(320px, 78vw, 580px); }
+  :is(.scaninn, .deti-apofeoza) .gallery-surface { height: clamp(320px, 78vw, 580px); }
   .expand { right: -4px; top: -4px; }
   .next-project { margin-top: 54px; padding-top: 28px; flex-direction: column; align-items: flex-start; gap: 4px; }
   .next-project span { font-size: 15px; }
@@ -141,6 +156,9 @@ body:has(.gallery dialog[open]) { overflow: hidden; }
 @media (max-width: 480px) {
   .gallery-controls { gap: 10px; margin-top: 10px; }
   .gallery-dots button { width: 22px; }
+  .deti-apofeoza .gallery-controls { gap: 6px; width: 100%; }
+  .deti-apofeoza .gallery-controls .circle { flex: 0 0 44px; }
+  .deti-apofeoza .gallery-dots button[aria-pressed=true]::after { width: 12px; }
   .gallery-surface { padding: 16px 12px; }
   .summary .btn { font-size: 14px; padding: 0 13px; }
   .detail-grid { gap: 32px; }
